@@ -174,9 +174,13 @@ def _array_ufunc_custom_cast(inputs, behavior: Mapping | None, backend):
     nextinputs = []
     for x in args:
         cast_fcn = find_custom_cast(x, behavior)
-        maybe_layout = ak.operations.to_layout(
+        maybe_layout = ak.operations.ak_to_layout._impl(
             x if cast_fcn is None else cast_fcn(x),
+            allow_record=True,
             allow_unknown=True,
+            none_policy="error",
+            regulararray=True,
+            use_from_iter=True,
             primitive_policy="pass-through",
             string_policy="pass-through",
         )
